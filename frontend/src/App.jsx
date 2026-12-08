@@ -11,47 +11,57 @@ const AgentPanel = lazy(() => import('./pages/AgentPanel'));
 
 function App() {
   return (
-    <>
+    <div className="app-shell">
       <NavBar />
-      <Suspense fallback={<div className="page-container loading-state">Loading agent tools…</div>}>
-        <Routes>
-          <Route path="/" element={<LoginPage />} />
-          <Route
-            path="/book"
-            element={
-              <ProtectedRoute requiredRole="customer">
-                <BookParcelPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/my-parcels"
-            element={
-              <ProtectedRoute requiredRole="customer">
-                <MyParcelsPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/agent"
-            element={
-              <ProtectedRoute requiredRole="agent">
-                <AgentPanel />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute requiredRole="admin">
-                <AdminOverviewPage />
-              </ProtectedRoute>
-            }
-          />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
-    </>
+      <div className="app-main">
+        <Suspense
+          fallback={
+            <div className="page-container">
+              <div className="loading-state" role="status">
+                Loading agent tools…
+              </div>
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<LoginPage />} />
+            <Route
+              path="/book"
+              element={
+                <ProtectedRoute requiredRole="customer">
+                  <BookParcelPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/my-parcels"
+              element={
+                <ProtectedRoute requiredRole="customer">
+                  <MyParcelsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/agent"
+              element={
+                <ProtectedRoute requiredRole="agent">
+                  <AgentPanel />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <AdminOverviewPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
+      </div>
+    </div>
   );
 }
 
